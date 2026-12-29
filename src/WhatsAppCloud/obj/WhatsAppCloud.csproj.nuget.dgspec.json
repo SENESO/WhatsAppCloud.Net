@@ -1,28 +1,27 @@
 {
   "format": 1,
   "restore": {
-    "/home/hatch/workspace/github-projects/whatsapp-cloud-dotnet/src/WhatsAppCloud/WhatsAppCloud.csproj": {}
+    "/workspace/inv/WhatsAppCloud.Net/src/WhatsAppCloud/WhatsAppCloud.csproj": {}
   },
   "projects": {
-    "/home/hatch/workspace/github-projects/whatsapp-cloud-dotnet/src/WhatsAppCloud/WhatsAppCloud.csproj": {
+    "/workspace/inv/WhatsAppCloud.Net/src/WhatsAppCloud/WhatsAppCloud.csproj": {
       "version": "1.1.0",
       "restore": {
-        "projectUniqueName": "/home/hatch/workspace/github-projects/whatsapp-cloud-dotnet/src/WhatsAppCloud/WhatsAppCloud.csproj",
+        "projectUniqueName": "/workspace/inv/WhatsAppCloud.Net/src/WhatsAppCloud/WhatsAppCloud.csproj",
         "projectName": "WhatsAppCloud.Net",
-        "projectPath": "/home/hatch/workspace/github-projects/whatsapp-cloud-dotnet/src/WhatsAppCloud/WhatsAppCloud.csproj",
-        "packagesPath": "/home/hatch/.nuget/packages/",
-        "outputPath": "/home/hatch/workspace/github-projects/whatsapp-cloud-dotnet/src/WhatsAppCloud/obj/",
+        "projectPath": "/workspace/inv/WhatsAppCloud.Net/src/WhatsAppCloud/WhatsAppCloud.csproj",
+        "packagesPath": "/home/sandbox/.nuget/packages/",
+        "outputPath": "/workspace/inv/WhatsAppCloud.Net/src/WhatsAppCloud/obj/",
         "projectStyle": "PackageReference",
         "crossTargeting": true,
         "configFilePaths": [
-          "/home/hatch/.nuget/NuGet/NuGet.Config"
+          "/home/sandbox/.nuget/NuGet/NuGet.Config"
         ],
         "originalTargetFrameworks": [
           "net8.0",
           "netstandard2.0"
         ],
         "sources": {
-          "/tmp/nupkg-out": {},
           "https://api.nuget.org/v3/index.json": {}
         },
         "frameworks": {
@@ -53,7 +52,7 @@
           "dependencies": {
             "System.Text.Json": {
               "target": "Package",
-              "version": "[8.0.6, )"
+              "version": "[10.0.16, )"
             }
           },
           "imports": [
@@ -72,7 +71,7 @@
               "privateAssets": "all"
             }
           },
-          "runtimeIdentifierGraphPath": "/home/hatch/.dotnet/sdk/8.0.425/PortableRuntimeIdentifierGraph.json"
+          "runtimeIdentifierGraphPath": "/home/sandbox/dotnet/sdk/8.0.428/PortableRuntimeIdentifierGraph.json"
         },
         "netstandard2.0": {
           "targetAlias": "netstandard2.0",
@@ -85,7 +84,7 @@
             },
             "System.Text.Json": {
               "target": "Package",
-              "version": "[8.0.6, )"
+              "version": "[10.0.16, )"
             }
           },
           "imports": [
@@ -99,7 +98,7 @@
           ],
           "assetTargetFallback": true,
           "warn": true,
-          "runtimeIdentifierGraphPath": "/home/hatch/.dotnet/sdk/8.0.425/RuntimeIdentifierGraph.json"
+          "runtimeIdentifierGraphPath": "/home/sandbox/dotnet/sdk/8.0.428/RuntimeIdentifierGraph.json"
         }
       }
     }

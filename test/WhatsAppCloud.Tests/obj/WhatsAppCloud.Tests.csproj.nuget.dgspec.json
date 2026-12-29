@@ -1,28 +1,27 @@
 {
   "format": 1,
   "restore": {
-    "/home/hatch/workspace/github-projects/whatsapp-cloud-dotnet/test/WhatsAppCloud.Tests/WhatsAppCloud.Tests.csproj": {}
+    "/workspace/inv/WhatsAppCloud.Net/test/WhatsAppCloud.Tests/WhatsAppCloud.Tests.csproj": {}
   },
   "projects": {
-    "/home/hatch/workspace/github-projects/whatsapp-cloud-dotnet/src/WhatsAppCloud/WhatsAppCloud.csproj": {
+    "/workspace/inv/WhatsAppCloud.Net/src/WhatsAppCloud/WhatsAppCloud.csproj": {
       "version": "1.1.0",
       "restore": {
-        "projectUniqueName": "/home/hatch/workspace/github-projects/whatsapp-cloud-dotnet/src/WhatsAppCloud/WhatsAppCloud.csproj",
+        "projectUniqueName": "/workspace/inv/WhatsAppCloud.Net/src/WhatsAppCloud/WhatsAppCloud.csproj",
         "projectName": "WhatsAppCloud.Net",
-        "projectPath": "/home/hatch/workspace/github-projects/whatsapp-cloud-dotnet/src/WhatsAppCloud/WhatsAppCloud.csproj",
-        "packagesPath": "/home/hatch/.nuget/packages/",
-        "outputPath": "/home/hatch/workspace/github-projects/whatsapp-cloud-dotnet/src/WhatsAppCloud/obj/",
+        "projectPath": "/workspace/inv/WhatsAppCloud.Net/src/WhatsAppCloud/WhatsAppCloud.csproj",
+        "packagesPath": "/home/sandbox/.nuget/packages/",
+        "outputPath": "/workspace/inv/WhatsAppCloud.Net/src/WhatsAppCloud/obj/",
         "projectStyle": "PackageReference",
         "crossTargeting": true,
         "configFilePaths": [
-          "/home/hatch/.nuget/NuGet/NuGet.Config"
+          "/home/sandbox/.nuget/NuGet/NuGet.Config"
         ],
         "originalTargetFrameworks": [
           "net8.0",
           "netstandard2.0"
         ],
         "sources": {
-          "/tmp/nupkg-out": {},
           "https://api.nuget.org/v3/index.json": {}
         },
         "frameworks": {
@@ -53,7 +52,7 @@
           "dependencies": {
             "System.Text.Json": {
               "target": "Package",
-              "version": "[8.0.6, )"
+              "version": "[10.0.16, )"
             }
           },
           "imports": [
@@ -72,7 +71,7 @@
               "privateAssets": "all"
             }
           },
-          "runtimeIdentifierGraphPath": "/home/hatch/.dotnet/sdk/8.0.425/PortableRuntimeIdentifierGraph.json"
+          "runtimeIdentifierGraphPath": "/home/sandbox/dotnet/sdk/8.0.428/PortableRuntimeIdentifierGraph.json"
         },
         "netstandard2.0": {
           "targetAlias": "netstandard2.0",
@@ -85,7 +84,7 @@
             },
             "System.Text.Json": {
               "target": "Package",
-              "version": "[8.0.6, )"
+              "version": "[10.0.16, )"
             }
           },
           "imports": [
@@ -99,35 +98,34 @@
           ],
           "assetTargetFallback": true,
           "warn": true,
-          "runtimeIdentifierGraphPath": "/home/hatch/.dotnet/sdk/8.0.425/RuntimeIdentifierGraph.json"
+          "runtimeIdentifierGraphPath": "/home/sandbox/dotnet/sdk/8.0.428/RuntimeIdentifierGraph.json"
         }
       }
     },
-    "/home/hatch/workspace/github-projects/whatsapp-cloud-dotnet/test/WhatsAppCloud.Tests/WhatsAppCloud.Tests.csproj": {
+    "/workspace/inv/WhatsAppCloud.Net/test/WhatsAppCloud.Tests/WhatsAppCloud.Tests.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "/home/hatch/workspace/github-projects/whatsapp-cloud-dotnet/test/WhatsAppCloud.Tests/WhatsAppCloud.Tests.csproj",
+        "projectUniqueName": "/workspace/inv/WhatsAppCloud.Net/test/WhatsAppCloud.Tests/WhatsAppCloud.Tests.csproj",
         "projectName": "WhatsAppCloud.Tests",
-        "projectPath": "/home/hatch/workspace/github-projects/whatsapp-cloud-dotnet/test/WhatsAppCloud.Tests/WhatsAppCloud.Tests.csproj",
-        "packagesPath": "/home/hatch/.nuget/packages/",
-        "outputPath": "/home/hatch/workspace/github-projects/whatsapp-cloud-dotnet/test/WhatsAppCloud.Tests/obj/",
+        "projectPath": "/workspace/inv/WhatsAppCloud.Net/test/WhatsAppCloud.Tests/WhatsAppCloud.Tests.csproj",
+        "packagesPath": "/home/sandbox/.nuget/packages/",
+        "outputPath": "/workspace/inv/WhatsAppCloud.Net/test/WhatsAppCloud.Tests/obj/",
         "projectStyle": "PackageReference",
         "configFilePaths": [
-          "/home/hatch/.nuget/NuGet/NuGet.Config"
+          "/home/sandbox/.nuget/NuGet/NuGet.Config"
         ],
         "originalTargetFrameworks": [
           "net8.0"
         ],
         "sources": {
-          "/tmp/nupkg-out": {},
           "https://api.nuget.org/v3/index.json": {}
         },
         "frameworks": {
           "net8.0": {
             "targetAlias": "net8.0",
             "projectReferences": {
-              "/home/hatch/workspace/github-projects/whatsapp-cloud-dotnet/src/WhatsAppCloud/WhatsAppCloud.csproj": {
-                "projectPath": "/home/hatch/workspace/github-projects/whatsapp-cloud-dotnet/src/WhatsAppCloud/WhatsAppCloud.csproj"
+              "/workspace/inv/WhatsAppCloud.Net/src/WhatsAppCloud/WhatsAppCloud.csproj": {
+                "projectPath": "/workspace/inv/WhatsAppCloud.Net/src/WhatsAppCloud/WhatsAppCloud.csproj"
               }
             }
           }
@@ -150,15 +148,15 @@
           "dependencies": {
             "Microsoft.NET.Test.Sdk": {
               "target": "Package",
-              "version": "[17.14.1, )"
+              "version": "[18.13.0, )"
             },
             "NUnit": {
               "target": "Package",
-              "version": "[3.14.0, )"
+              "version": "[4.6.1, )"
             },
             "NUnit3TestAdapter": {
               "target": "Package",
-              "version": "[4.6.0, )"
+              "version": "[6.4.0, )"
             }
           },
           "imports": [
@@ -177,7 +175,7 @@
               "privateAssets": "all"
             }
           },
-          "runtimeIdentifierGraphPath": "/home/hatch/.dotnet/sdk/8.0.425/PortableRuntimeIdentifierGraph.json"
+          "runtimeIdentifierGraphPath": "/home/sandbox/dotnet/sdk/8.0.428/PortableRuntimeIdentifierGraph.json"
         }
       }
     }

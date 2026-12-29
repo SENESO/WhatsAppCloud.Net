@@ -23,39 +23,39 @@ namespace WhatsAppCloud.Tests
         [Test]
         public void ValidSignature_Passes()
         {
-            Assert.IsTrue(WebhookSecurity.IsValidSignature(AppSecret, Body, Sign(AppSecret, Body)));
+            Assert.That(WebhookSecurity.IsValidSignature(AppSecret, Body, Sign(AppSecret, Body)), Is.True);
         }
 
         [Test]
         public void TamperedBody_Fails()
         {
-            Assert.IsFalse(WebhookSecurity.IsValidSignature(AppSecret, Body + "x", Sign(AppSecret, Body)));
+            Assert.That(WebhookSecurity.IsValidSignature(AppSecret, Body + "x", Sign(AppSecret, Body)), Is.False);
         }
 
         [Test]
         public void WrongSecret_Fails()
         {
-            Assert.IsFalse(WebhookSecurity.IsValidSignature("other-secret", Body, Sign(AppSecret, Body)));
+            Assert.That(WebhookSecurity.IsValidSignature("other-secret", Body, Sign(AppSecret, Body)), Is.False);
         }
 
         [Test]
         public void MissingHeader_Fails()
         {
-            Assert.IsFalse(WebhookSecurity.IsValidSignature(AppSecret, Body, null));
+            Assert.That(WebhookSecurity.IsValidSignature(AppSecret, Body, null), Is.False);
         }
 
         [Test]
         public void VerifyChallenge_ReturnsChallengeOnMatch()
         {
             var challenge = WebhookSecurity.VerifyChallenge("subscribe", "my-token", "abc123", "my-token");
-            Assert.AreEqual("abc123", challenge);
+            Assert.That(challenge, Is.EqualTo("abc123"));
         }
 
         [Test]
         public void VerifyChallenge_ReturnsNullOnMismatch()
         {
-            Assert.IsNull(WebhookSecurity.VerifyChallenge("subscribe", "wrong", "abc123", "my-token"));
-            Assert.IsNull(WebhookSecurity.VerifyChallenge("unsubscribe", "my-token", "abc123", "my-token"));
+            Assert.That(WebhookSecurity.VerifyChallenge("subscribe", "wrong", "abc123", "my-token"), Is.Null);
+            Assert.That(WebhookSecurity.VerifyChallenge("unsubscribe", "my-token", "abc123", "my-token"), Is.Null);
         }
 
         [Test]
@@ -83,10 +83,10 @@ namespace WhatsAppCloud.Tests
 
             var messages = WebhookParser.GetMessages(WebhookParser.Parse(json));
 
-            Assert.AreEqual(1, messages.Count);
-            Assert.AreEqual("201012345678", messages[0].From);
-            Assert.AreEqual("wamid.aaa", messages[0].Id);
-            Assert.AreEqual("Hello bot", messages[0].Text);
+            Assert.That(messages.Count, Is.EqualTo(1));
+            Assert.That(messages[0].From, Is.EqualTo("201012345678"));
+            Assert.That(messages[0].Id, Is.EqualTo("wamid.aaa"));
+            Assert.That(messages[0].Text, Is.EqualTo("Hello bot"));
         }
 
         [Test]
@@ -113,9 +113,9 @@ namespace WhatsAppCloud.Tests
 
             var statuses = WebhookParser.GetStatuses(WebhookParser.Parse(json));
 
-            Assert.AreEqual(1, statuses.Count);
-            Assert.AreEqual("wamid.bbb", statuses[0].MessageId);
-            Assert.AreEqual("delivered", statuses[0].Status);
+            Assert.That(statuses.Count, Is.EqualTo(1));
+            Assert.That(statuses[0].MessageId, Is.EqualTo("wamid.bbb"));
+            Assert.That(statuses[0].Status, Is.EqualTo("delivered"));
         }
         [Test]
         public void Parser_ExtractsVideoCaptionAndMediaId()
@@ -146,10 +146,10 @@ namespace WhatsAppCloud.Tests
 
             var messages = WebhookParser.GetMessages(WebhookParser.Parse(json));
 
-            Assert.AreEqual(1, messages.Count);
-            Assert.AreEqual("video", messages[0].Type);
-            Assert.AreEqual("Watch this!", messages[0].Text);
-            Assert.AreEqual("mid.video1", messages[0].MediaId);
+            Assert.That(messages.Count, Is.EqualTo(1));
+            Assert.That(messages[0].Type, Is.EqualTo("video"));
+            Assert.That(messages[0].Text, Is.EqualTo("Watch this!"));
+            Assert.That(messages[0].MediaId, Is.EqualTo("mid.video1"));
         }
 
         [Test]
@@ -182,9 +182,9 @@ namespace WhatsAppCloud.Tests
 
             var messages = WebhookParser.GetMessages(WebhookParser.Parse(json));
 
-            Assert.AreEqual(1, messages.Count);
-            Assert.AreEqual("Your invoice", messages[0].Text);
-            Assert.AreEqual("mid.doc1", messages[0].MediaId);
+            Assert.That(messages.Count, Is.EqualTo(1));
+            Assert.That(messages[0].Text, Is.EqualTo("Your invoice"));
+            Assert.That(messages[0].MediaId, Is.EqualTo("mid.doc1"));
         }
 
         [Test]
@@ -215,12 +215,12 @@ namespace WhatsAppCloud.Tests
 
             var messages = WebhookParser.GetMessages(WebhookParser.Parse(json));
 
-            Assert.AreEqual(1, messages.Count);
-            Assert.AreEqual("interactive", messages[0].Type);
-            Assert.AreEqual("confirm", messages[0].ReplyId);
-            Assert.AreEqual("Confirm", messages[0].ReplyTitle);
-            Assert.AreEqual("Confirm", messages[0].Text);
-            Assert.IsNull(messages[0].MediaId);
+            Assert.That(messages.Count, Is.EqualTo(1));
+            Assert.That(messages[0].Type, Is.EqualTo("interactive"));
+            Assert.That(messages[0].ReplyId, Is.EqualTo("confirm"));
+            Assert.That(messages[0].ReplyTitle, Is.EqualTo("Confirm"));
+            Assert.That(messages[0].Text, Is.EqualTo("Confirm"));
+            Assert.That(messages[0].MediaId, Is.Null);
         }
 
         [Test]
@@ -251,9 +251,9 @@ namespace WhatsAppCloud.Tests
 
             var messages = WebhookParser.GetMessages(WebhookParser.Parse(json));
 
-            Assert.AreEqual(1, messages.Count);
-            Assert.AreEqual("tea", messages[0].ReplyId);
-            Assert.AreEqual("Tea", messages[0].ReplyTitle);
+            Assert.That(messages.Count, Is.EqualTo(1));
+            Assert.That(messages[0].ReplyId, Is.EqualTo("tea"));
+            Assert.That(messages[0].ReplyTitle, Is.EqualTo("Tea"));
         }
     }
 }

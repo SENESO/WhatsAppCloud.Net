@@ -39,22 +39,22 @@ namespace WhatsAppCloud.Tests
 
             var result = await client.SendTextAsync("201012345678", "Hello!");
 
-            Assert.IsTrue(result.Successful);
-            Assert.AreEqual("wamid.test123", result.MessageId);
-            Assert.AreEqual("201012345678", result.To);
+            Assert.That(result.Successful, Is.True);
+            Assert.That(result.MessageId, Is.EqualTo("wamid.test123"));
+            Assert.That(result.To, Is.EqualTo("201012345678"));
 
-            Assert.AreEqual("https://graph.facebook.com/v26.0/123456789/messages", handler.RequestUrl);
-            Assert.AreEqual("Bearer", handler.AuthScheme);
-            Assert.AreEqual(AccessToken, handler.AuthParameter);
+            Assert.That(handler.RequestUrl, Is.EqualTo("https://graph.facebook.com/v26.0/123456789/messages"));
+            Assert.That(handler.AuthScheme, Is.EqualTo("Bearer"));
+            Assert.That(handler.AuthParameter, Is.EqualTo(AccessToken));
 
             var body = handler.RequestBody;
             using (var doc = JsonDocument.Parse(body))
             {
                 var root = doc.RootElement;
-                Assert.AreEqual("whatsapp", root.GetProperty("messaging_product").GetString());
-                Assert.AreEqual("201012345678", root.GetProperty("to").GetString());
-                Assert.AreEqual("text", root.GetProperty("type").GetString());
-                Assert.AreEqual("Hello!", root.GetProperty("text").GetProperty("body").GetString());
+                Assert.That(root.GetProperty("messaging_product").GetString(), Is.EqualTo("whatsapp"));
+                Assert.That(root.GetProperty("to").GetString(), Is.EqualTo("201012345678"));
+                Assert.That(root.GetProperty("type").GetString(), Is.EqualTo("text"));
+                Assert.That(root.GetProperty("text").GetProperty("body").GetString(), Is.EqualTo("Hello!"));
             }
         }
 
@@ -67,19 +67,19 @@ namespace WhatsAppCloud.Tests
             var result = await client.SendTemplateAsync(
                 "201012345678", "order_update", "en_US", new[] { "Eslam", "12345" });
 
-            Assert.IsTrue(result.Successful);
+            Assert.That(result.Successful, Is.True);
 
             var body = handler.RequestBody;
             using (var doc = JsonDocument.Parse(body))
             {
                 var template = doc.RootElement.GetProperty("template");
-                Assert.AreEqual("order_update", template.GetProperty("name").GetString());
-                Assert.AreEqual("en_US", template.GetProperty("language").GetProperty("code").GetString());
+                Assert.That(template.GetProperty("name").GetString(), Is.EqualTo("order_update"));
+                Assert.That(template.GetProperty("language").GetProperty("code").GetString(), Is.EqualTo("en_US"));
                 var parameters = template.GetProperty("components")[0]
                     .GetProperty("parameters").EnumerateArray().ToList();
-                Assert.AreEqual(2, parameters.Count);
-                Assert.AreEqual("Eslam", parameters[0].GetProperty("text").GetString());
-                Assert.AreEqual("12345", parameters[1].GetProperty("text").GetString());
+                Assert.That(parameters.Count, Is.EqualTo(2));
+                Assert.That(parameters[0].GetProperty("text").GetString(), Is.EqualTo("Eslam"));
+                Assert.That(parameters[1].GetProperty("text").GetString(), Is.EqualTo("12345"));
             }
         }
 
@@ -92,15 +92,15 @@ namespace WhatsAppCloud.Tests
             var result = await client.SendImageAsync(
                 "201012345678", "https://example.com/pic.jpg", "Nice pic");
 
-            Assert.IsTrue(result.Successful);
+            Assert.That(result.Successful, Is.True);
 
             var body = handler.RequestBody;
             using (var doc = JsonDocument.Parse(body))
             {
-                Assert.AreEqual("image", doc.RootElement.GetProperty("type").GetString());
+                Assert.That(doc.RootElement.GetProperty("type").GetString(), Is.EqualTo("image"));
                 var image = doc.RootElement.GetProperty("image");
-                Assert.AreEqual("https://example.com/pic.jpg", image.GetProperty("link").GetString());
-                Assert.AreEqual("Nice pic", image.GetProperty("caption").GetString());
+                Assert.That(image.GetProperty("link").GetString(), Is.EqualTo("https://example.com/pic.jpg"));
+                Assert.That(image.GetProperty("caption").GetString(), Is.EqualTo("Nice pic"));
             }
         }
 
@@ -110,21 +110,21 @@ namespace WhatsAppCloud.Tests
             const string errorJson = @"{ ""error"": {
                 ""message"": ""Invalid parameter"", ""type"": ""OAuthException"", ""code"": 131030 } }";
 
-            var ex = Assert.Throws<WhatsAppApiException>(() =>
-                WhatsAppClient.ParseSendResponse(errorJson));
+            var ex = Assert.Throws<WhatsAppApiException>((Action)(() =>
+                WhatsAppClient.ParseSendResponse(errorJson)));
 
-            Assert.AreEqual(131030, ex!.Code);
-            Assert.AreEqual("OAuthException", ex.ErrorType);
-            Assert.IsTrue(ex.Message.Contains("Invalid parameter"));
+            Assert.That(ex!.Code, Is.EqualTo(131030));
+            Assert.That(ex.ErrorType, Is.EqualTo("OAuthException"));
+            Assert.That(ex.Message.Contains("Invalid parameter"), Is.True);
         }
 
         [Test]
         public void MissingOptions_Throw()
         {
-            Assert.Throws<ArgumentException>(() =>
-                new WhatsAppClient(new WhatsAppClientOptions { AccessToken = "x" }));
-            Assert.Throws<ArgumentException>(() =>
-                new WhatsAppClient(new WhatsAppClientOptions { PhoneNumberId = "x" }));
+            Assert.Throws<ArgumentException>((Action)(() =>
+                new WhatsAppClient(new WhatsAppClientOptions { AccessToken = "x" })));
+            Assert.Throws<ArgumentException>((Action)(() =>
+                new WhatsAppClient(new WhatsAppClientOptions { PhoneNumberId = "x" })));
         }
 
         [Test]
@@ -135,12 +135,11 @@ namespace WhatsAppCloud.Tests
 
             var result = await client.SendVideoAsync("201012345678", "https://example.com/v.mp4", "Watch this");
 
-            Assert.IsTrue(result.Successful);
+            Assert.That(result.Successful, Is.True);
             using (var doc = JsonDocument.Parse(handler.RequestBody))
             {
-                Assert.AreEqual("video", doc.RootElement.GetProperty("type").GetString());
-                Assert.AreEqual("https://example.com/v.mp4",
-                    doc.RootElement.GetProperty("video").GetProperty("link").GetString());
+                Assert.That(doc.RootElement.GetProperty("type").GetString(), Is.EqualTo("video"));
+                Assert.That(doc.RootElement.GetProperty("video").GetProperty("link").GetString(), Is.EqualTo("https://example.com/v.mp4"));
             }
         }
 
@@ -155,9 +154,9 @@ namespace WhatsAppCloud.Tests
             using (var doc = JsonDocument.Parse(handler.RequestBody))
             {
                 var loc = doc.RootElement.GetProperty("location");
-                Assert.AreEqual(30.0444, loc.GetProperty("latitude").GetDouble(), 0.0001);
-                Assert.AreEqual(31.2357, loc.GetProperty("longitude").GetDouble(), 0.0001);
-                Assert.AreEqual("Cairo", loc.GetProperty("name").GetString());
+                Assert.That(loc.GetProperty("latitude").GetDouble(), Is.EqualTo(30.0444).Within(0.0001));
+                Assert.That(loc.GetProperty("longitude").GetDouble(), Is.EqualTo(31.2357).Within(0.0001));
+                Assert.That(loc.GetProperty("name").GetString(), Is.EqualTo("Cairo"));
             }
         }
 
@@ -174,12 +173,12 @@ namespace WhatsAppCloud.Tests
             using (var doc = JsonDocument.Parse(handler.RequestBody))
             {
                 var interactive = doc.RootElement.GetProperty("interactive");
-                Assert.AreEqual("button", interactive.GetProperty("type").GetString());
+                Assert.That(interactive.GetProperty("type").GetString(), Is.EqualTo("button"));
                 var buttons = interactive.GetProperty("action").GetProperty("buttons")
                     .EnumerateArray().ToList();
-                Assert.AreEqual(2, buttons.Count);
-                Assert.AreEqual("yes", buttons[0].GetProperty("reply").GetProperty("id").GetString());
-                Assert.AreEqual("footer here", interactive.GetProperty("footer").GetProperty("text").GetString());
+                Assert.That(buttons.Count, Is.EqualTo(2));
+                Assert.That(buttons[0].GetProperty("reply").GetProperty("id").GetString(), Is.EqualTo("yes"));
+                Assert.That(interactive.GetProperty("footer").GetProperty("text").GetString(), Is.EqualTo("footer here"));
             }
         }
 
@@ -206,11 +205,11 @@ namespace WhatsAppCloud.Tests
             using (var doc = JsonDocument.Parse(handler.RequestBody))
             {
                 var interactive = doc.RootElement.GetProperty("interactive");
-                Assert.AreEqual("list", interactive.GetProperty("type").GetString());
+                Assert.That(interactive.GetProperty("type").GetString(), Is.EqualTo("list"));
                 var rows = interactive.GetProperty("action").GetProperty("sections")[0]
                     .GetProperty("rows").EnumerateArray().ToList();
-                Assert.AreEqual(2, rows.Count);
-                Assert.AreEqual("coffee", rows[1].GetProperty("id").GetString());
+                Assert.That(rows.Count, Is.EqualTo(2));
+                Assert.That(rows[1].GetProperty("id").GetString(), Is.EqualTo("coffee"));
             }
         }
 
@@ -224,8 +223,8 @@ namespace WhatsAppCloud.Tests
 
             using (var doc = JsonDocument.Parse(handler.RequestBody))
             {
-                Assert.AreEqual("read", doc.RootElement.GetProperty("status").GetString());
-                Assert.AreEqual("wamid.abc", doc.RootElement.GetProperty("message_id").GetString());
+                Assert.That(doc.RootElement.GetProperty("status").GetString(), Is.EqualTo("read"));
+                Assert.That(doc.RootElement.GetProperty("message_id").GetString(), Is.EqualTo("wamid.abc"));
             }
         }
 
@@ -239,8 +238,7 @@ namespace WhatsAppCloud.Tests
 
             using (var doc = JsonDocument.Parse(handler.RequestBody))
             {
-                Assert.AreEqual("wamid.orig",
-                    doc.RootElement.GetProperty("context").GetProperty("message_id").GetString());
+                Assert.That(doc.RootElement.GetProperty("context").GetProperty("message_id").GetString(), Is.EqualTo("wamid.orig"));
             }
         }
 
@@ -256,19 +254,19 @@ namespace WhatsAppCloud.Tests
             {
                 var result = await client.UploadMediaAsync(stream, "pic.png", "image/png");
 
-                Assert.IsTrue(result.Successful);
-                Assert.AreEqual("mid.123", result.MediaId);
+                Assert.That(result.Successful, Is.True);
+                Assert.That(result.MediaId, Is.EqualTo("mid.123"));
             }
 
-            Assert.AreEqual("https://graph.facebook.com/v26.0/123456789/media", handler.RequestUrl);
-            Assert.AreEqual("POST", handler.RequestMethod);
-            Assert.AreEqual("Bearer", handler.AuthScheme);
-            Assert.IsTrue(handler.RequestContentType.StartsWith(
-                "multipart/form-data", StringComparison.OrdinalIgnoreCase));
+            Assert.That(handler.RequestUrl, Is.EqualTo("https://graph.facebook.com/v26.0/123456789/media"));
+            Assert.That(handler.RequestMethod, Is.EqualTo("POST"));
+            Assert.That(handler.AuthScheme, Is.EqualTo("Bearer"));
+            Assert.That(handler.RequestContentType.StartsWith(
+                "multipart/form-data", StringComparison.OrdinalIgnoreCase), Is.True);
             // The multipart body must carry Meta's three required fields.
-            Assert.IsTrue(handler.RequestBody.Contains("messaging_product"));
-            Assert.IsTrue(handler.RequestBody.Contains("pic.png"));
-            Assert.IsTrue(handler.RequestBody.Contains("image/png"));
+            Assert.That(handler.RequestBody.Contains("messaging_product"), Is.True);
+            Assert.That(handler.RequestBody.Contains("pic.png"), Is.True);
+            Assert.That(handler.RequestBody.Contains("image/png"), Is.True);
         }
 
         [Test]
@@ -282,8 +280,8 @@ namespace WhatsAppCloud.Tests
             try
             {
                 var result = await client.UploadMediaAsync(tempPath, "text/plain");
-                Assert.AreEqual("mid.456", result.MediaId);
-                Assert.IsTrue(handler.RequestBody.Contains("hello-media"));
+                Assert.That(result.MediaId, Is.EqualTo("mid.456"));
+                Assert.That(handler.RequestBody.Contains("hello-media"), Is.True);
             }
             finally
             {
@@ -300,9 +298,9 @@ namespace WhatsAppCloud.Tests
 
             using (var stream = new MemoryStream(new byte[] { 1, 2, 3 }))
             {
-                var ex = Assert.ThrowsAsync<WhatsAppApiException>(async () =>
-                    await client.UploadMediaAsync(stream, "x.bin", "application/octet-stream"));
-                Assert.AreEqual(131052, ex!.Code);
+                var ex = Assert.ThrowsAsync<WhatsAppApiException>((Func<Task>)(async () =>
+                    await client.UploadMediaAsync(stream, "x.bin", "application/octet-stream")));
+                Assert.That(ex!.Code, Is.EqualTo(131052));
             }
         }
 
@@ -311,12 +309,12 @@ namespace WhatsAppCloud.Tests
         {
             var client = new WhatsAppClient(Options(), new HttpClient(new FakeHandler("{}")));
 
-            Assert.ThrowsAsync<ArgumentNullException>(async () =>
-                await client.UploadMediaAsync((Stream)null!, "x.png", "image/png"));
-            Assert.ThrowsAsync<ArgumentException>(async () =>
-                await client.UploadMediaAsync(" ", "image/png"));
-            Assert.ThrowsAsync<ArgumentException>(async () =>
-                await client.UploadMediaAsync(new MemoryStream(), "x.png", " "));
+            Assert.ThrowsAsync<ArgumentNullException>((Func<Task>)(async () =>
+                await client.UploadMediaAsync((Stream)null!, "x.png", "image/png")));
+            Assert.ThrowsAsync<ArgumentException>((Func<Task>)(async () =>
+                await client.UploadMediaAsync(" ", "image/png")));
+            Assert.ThrowsAsync<ArgumentException>((Func<Task>)(async () =>
+                await client.UploadMediaAsync(new MemoryStream(), "x.png", " ")));
         }
 
         [Test]
@@ -327,14 +325,14 @@ namespace WhatsAppCloud.Tests
 
             var result = await client.SendImageByIdAsync("201012345678", "mid.123", "Nice pic");
 
-            Assert.IsTrue(result.Successful);
+            Assert.That(result.Successful, Is.True);
             using (var doc = JsonDocument.Parse(handler.RequestBody))
             {
-                Assert.AreEqual("image", doc.RootElement.GetProperty("type").GetString());
+                Assert.That(doc.RootElement.GetProperty("type").GetString(), Is.EqualTo("image"));
                 var image = doc.RootElement.GetProperty("image");
-                Assert.AreEqual("mid.123", image.GetProperty("id").GetString());
-                Assert.AreEqual("Nice pic", image.GetProperty("caption").GetString());
-                Assert.Throws<KeyNotFoundException>(() => image.GetProperty("link"));
+                Assert.That(image.GetProperty("id").GetString(), Is.EqualTo("mid.123"));
+                Assert.That(image.GetProperty("caption").GetString(), Is.EqualTo("Nice pic"));
+                Assert.Throws<KeyNotFoundException>((Action)(() => image.GetProperty("link")));
             }
         }
 
@@ -348,8 +346,7 @@ namespace WhatsAppCloud.Tests
 
             using (var doc = JsonDocument.Parse(handler.RequestBody))
             {
-                Assert.AreEqual("mid.vid",
-                    doc.RootElement.GetProperty("video").GetProperty("id").GetString());
+                Assert.That(doc.RootElement.GetProperty("video").GetProperty("id").GetString(), Is.EqualTo("mid.vid"));
             }
         }
 
@@ -363,8 +360,7 @@ namespace WhatsAppCloud.Tests
 
             using (var doc = JsonDocument.Parse(handler.RequestBody))
             {
-                Assert.AreEqual("mid.aud",
-                    doc.RootElement.GetProperty("audio").GetProperty("id").GetString());
+                Assert.That(doc.RootElement.GetProperty("audio").GetProperty("id").GetString(), Is.EqualTo("mid.aud"));
             }
         }
 
@@ -379,8 +375,8 @@ namespace WhatsAppCloud.Tests
             using (var doc = JsonDocument.Parse(handler.RequestBody))
             {
                 var document = doc.RootElement.GetProperty("document");
-                Assert.AreEqual("mid.doc", document.GetProperty("id").GetString());
-                Assert.AreEqual("invoice.pdf", document.GetProperty("filename").GetString());
+                Assert.That(document.GetProperty("id").GetString(), Is.EqualTo("mid.doc"));
+                Assert.That(document.GetProperty("filename").GetString(), Is.EqualTo("invoice.pdf"));
             }
         }
 
@@ -394,8 +390,7 @@ namespace WhatsAppCloud.Tests
 
             using (var doc = JsonDocument.Parse(handler.RequestBody))
             {
-                Assert.AreEqual("mid.stk",
-                    doc.RootElement.GetProperty("sticker").GetProperty("id").GetString());
+                Assert.That(doc.RootElement.GetProperty("sticker").GetProperty("id").GetString(), Is.EqualTo("mid.stk"));
             }
         }
 
@@ -404,8 +399,8 @@ namespace WhatsAppCloud.Tests
         {
             var client = new WhatsAppClient(Options(), new HttpClient(new FakeHandler(SuccessJson)));
 
-            Assert.ThrowsAsync<ArgumentException>(async () =>
-                await client.SendImageByIdAsync("201012345678", " "));
+            Assert.ThrowsAsync<ArgumentException>((Func<Task>)(async () =>
+                await client.SendImageByIdAsync("201012345678", " ")));
         }
 
         [Test]
@@ -422,14 +417,14 @@ namespace WhatsAppCloud.Tests
 
             var info = await client.GetMediaInfoAsync("mid.123");
 
-            Assert.AreEqual("https://graph.facebook.com/v26.0/mid.123", handler.RequestUrl);
-            Assert.AreEqual("GET", handler.RequestMethod);
-            Assert.IsNotNull(info);
-            Assert.AreEqual("mid.123", info!.Id);
-            Assert.AreEqual("https://lookaside.fbsbx.com/x", info.Url);
-            Assert.AreEqual("image/jpeg", info.MimeType);
-            Assert.AreEqual("c2hhMjU2", info.Sha256);
-            Assert.AreEqual(109982, info.FileSizeBytes);
+            Assert.That(handler.RequestUrl, Is.EqualTo("https://graph.facebook.com/v26.0/mid.123"));
+            Assert.That(handler.RequestMethod, Is.EqualTo("GET"));
+            Assert.That(info, Is.Not.Null);
+            Assert.That(info!.Id, Is.EqualTo("mid.123"));
+            Assert.That(info.Url, Is.EqualTo("https://lookaside.fbsbx.com/x"));
+            Assert.That(info.MimeType, Is.EqualTo("image/jpeg"));
+            Assert.That(info.Sha256, Is.EqualTo("c2hhMjU2"));
+            Assert.That(info.FileSizeBytes, Is.EqualTo(109982));
         }
 
         [Test]
@@ -440,10 +435,10 @@ namespace WhatsAppCloud.Tests
 
             var deleted = await client.DeleteMediaAsync("mid.123");
 
-            Assert.IsTrue(deleted);
-            Assert.AreEqual("https://graph.facebook.com/v26.0/mid.123", handler.RequestUrl);
-            Assert.AreEqual("DELETE", handler.RequestMethod);
-            Assert.AreEqual("Bearer", handler.AuthScheme);
+            Assert.That(deleted, Is.True);
+            Assert.That(handler.RequestUrl, Is.EqualTo("https://graph.facebook.com/v26.0/mid.123"));
+            Assert.That(handler.RequestMethod, Is.EqualTo("DELETE"));
+            Assert.That(handler.AuthScheme, Is.EqualTo("Bearer"));
         }
 
         private class FakeHandler : HttpMessageHandler

@@ -15,7 +15,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyDescriptionAttribute("The missing .NET SDK for Meta\'s WhatsApp Business Cloud API. Send text, template " +
     "and media messages; verify webhooks.")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.1.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.1.0+1556576e523fa28592145dbeebd0fc6848613b80")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.1.0+ebbd80639ea2630d6715bbc3dcf1ded9c829109f")]
 [assembly: System.Reflection.AssemblyProductAttribute("WhatsAppCloud")]
 [assembly: System.Reflection.AssemblyTitleAttribute("WhatsAppCloud.Net")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.1.0.0")]

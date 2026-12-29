@@ -43,8 +43,8 @@ namespace WhatsAppCloud.IntegrationTests
 
         private static string RequireMessageId(Models.SendMessageResult result, string what)
         {
-            Assert.IsTrue(result.Successful, $"The {what} call did not return a message id.");
-            Assert.IsFalse(string.IsNullOrEmpty(result.MessageId));
+            Assert.That(result.Successful, Is.True, $"The {what} call did not return a message id.");
+            Assert.That(string.IsNullOrEmpty(result.MessageId), Is.False);
             return result.MessageId!;
         }
 
@@ -58,7 +58,7 @@ namespace WhatsAppCloud.IntegrationTests
                 $"Integration test {DateTime.UtcNow:yyyy-MM-dd HH:mm} UTC - WhatsAppCloud .NET SDK");
 
             RequireMessageId(result, "send");
-            Assert.AreEqual(testNumber, result.To);
+            Assert.That(result.To, Is.EqualTo(testNumber));
         }
 
         [Test]
@@ -110,19 +110,19 @@ namespace WhatsAppCloud.IntegrationTests
             try
             {
                 var upload = await client.UploadMediaAsync(tempPath, "image/png");
-                Assert.IsTrue(upload.Successful, "The media upload did not return a media id.");
-                Assert.IsFalse(string.IsNullOrEmpty(upload.MediaId));
+                Assert.That(upload.Successful, Is.True, "The media upload did not return a media id.");
+                Assert.That(string.IsNullOrEmpty(upload.MediaId), Is.False);
                 var mediaId = upload.MediaId!;
 
                 var info = await client.GetMediaInfoAsync(mediaId);
-                Assert.IsNotNull(info);
-                Assert.IsFalse(string.IsNullOrEmpty(info!.Url));
+                Assert.That(info, Is.Not.Null);
+                Assert.That(string.IsNullOrEmpty(info!.Url), Is.False);
 
                 var sent = await client.SendImageByIdAsync(
                     testNumber, mediaId, "Uploaded via WhatsAppCloud .NET SDK");
                 RequireMessageId(sent, "send-by-id");
 
-                Assert.IsTrue(await client.DeleteMediaAsync(mediaId), "Media delete failed.");
+                Assert.That(await client.DeleteMediaAsync(mediaId), Is.True, "Media delete failed.");
             }
             finally
             {
@@ -138,8 +138,8 @@ namespace WhatsAppCloud.IntegrationTests
             var sent = await client.SendTextAsync(testNumber, "Mark-as-read integration test");
             var messageId = RequireMessageId(sent, "send");
 
-            Assert.DoesNotThrowAsync(async () =>
-                await client.MarkAsReadAsync(messageId));
+            Assert.DoesNotThrowAsync((Func<Task>)(async () =>
+                await client.MarkAsReadAsync(messageId)));
         }
     }
 }
